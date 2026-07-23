@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}송금 {{ transfer.id }} · 느린장터{% endblock %}
+{% block content %}
+<section class="showcase" aria-labelledby="transfer-heading">
+  <div class="section-heading">
+    <h1 id="transfer-heading">송금 상세</h1>
+    <p class="muted staff-subtitle">송금 원장은 조회 전용이며 수정하거나 삭제할 수 없습니다.</p>
+  </div>
+  {% include "staff/nav.html" %}
+  <article class="listing-card">
+    <p><strong>ID</strong> {{ transfer.id }}</p>
+    <p><strong>보낸 사용자</strong> {{ transfer.sender_id }}</p>
+    <p><strong>받은 사용자</strong> {{ transfer.recipient_id }}</p>
+    <p><strong>포인트</strong> {{ transfer.amount }}</p>
+    <p class="long-text"><strong>메모</strong> {{ transfer.memo }}</p>
+    <p><strong>시각</strong> {{ transfer.created_at.isoformat() }}</p>
+  </article>
+</section>
+{% endblock %}

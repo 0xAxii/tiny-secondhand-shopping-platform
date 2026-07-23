@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_username }} · 느린장터{% endblock %}
+{% block content %}
+<article class="showcase" aria-labelledby="profile-title">
+  <div class="intro">
+    <h1 id="profile-title">{{ profile_username }}</h1>
+    <p>느린장터 공개 프로필</p>
+  </div>
+  <section class="panel" aria-labelledby="bio-title">
+    <h2 id="bio-title">소개</h2>
+    <p class="long-text">{{ profile_bio or "아직 소개가 없습니다." }}</p>
+  </section>
+</article>
+{% endblock %}

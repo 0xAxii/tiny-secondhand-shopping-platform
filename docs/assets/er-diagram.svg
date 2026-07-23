@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
+  <title id="title">느린장터 ER 다이어그램</title>
+  <desc id="desc">사용자와 상품, 메시지, 송금, 신고, 직원 감사 기록의 관계</desc>
+  <style>
+    .box{fill:#edf4ee;stroke:#245d3d;stroke-width:2}.title{font:700 22px sans-serif;fill:#245d3d}.text{font:17px sans-serif;fill:#202720}.line{stroke:#586359;stroke-width:2;fill:none}.label{font:15px sans-serif;fill:#586359}
+  </style>
+  <rect class="box" x="430" y="25" width="240" height="115" rx="12"/>
+  <text class="title" x="455" y="58">User</text><text class="text" x="455" y="88">id · username · balance</text><text class="text" x="455" y="114">session_version · role/state</text>
+  <rect class="box" x="40" y="230" width="250" height="110" rx="12"/>
+  <text class="title" x="65" y="265">Product</text><text class="text" x="65" y="295">seller_id · photo_key</text><text class="text" x="65" y="321">report_count · blocked</text>
+  <rect class="box" x="425" y="230" width="250" height="110" rx="12"/>
+  <text class="title" x="450" y="265">Message</text><text class="text" x="450" y="295">sender_id · recipient_id?</text><text class="text" x="450" y="321">body · created_at</text>
+  <rect class="box" x="810" y="230" width="250" height="110" rx="12"/>
+  <text class="title" x="835" y="265">Transfer</text><text class="text" x="835" y="295">sender_id · recipient_id</text><text class="text" x="835" y="321">amount · immutable</text>
+  <rect class="box" x="160" y="465" width="250" height="110" rx="12"/>
+  <text class="title" x="185" y="500">Report</text><text class="text" x="185" y="530">reporter_id · one target</text><text class="text" x="185" y="556">reason · unique target pair</text>
+  <rect class="box" x="690" y="465" width="250" height="110" rx="12"/>
+  <text class="title" x="715" y="500">StaffAudit</text><text class="text" x="715" y="530">staff_id · action · target</text><text class="text" x="715" y="556">normalized reason snapshot</text>
+  <path class="line" d="M470 140 L215 230"/><text class="label" x="270" y="175">1:N 판매</text>
+  <path class="line" d="M550 140 L550 230"/><text class="label" x="560" y="190">1:N 작성</text>
+  <path class="line" d="M630 140 L900 230"/><text class="label" x="760" y="175">2× 1:N 참여</text>
+  <path class="line" d="M470 140 L300 465"/><text class="label" x="330" y="370">1:N 신고</text>
+  <path class="line" d="M630 140 L800 465"/><text class="label" x="715" y="370">1:N 직원 조치</text>
+  <path class="line" d="M290 285 L285 465"/><text class="label" x="295" y="405">0..1 대상</text>
+</svg>

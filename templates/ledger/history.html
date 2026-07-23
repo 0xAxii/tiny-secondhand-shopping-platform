@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}이체 내역 · 느린장터{% endblock %}
+{% block content %}
+<div class="showcase">
+  <div class="intro">
+    <h1>이체 내역</h1>
+    <p>내가 보내거나 받은 기록만 표시됩니다. 포인트는 현금 가치 없음.</p>
+  </div>
+  {% if sent %}<p class="status status--success" role="status">포인트를 보냈습니다.</p>{% endif %}
+  <div class="actions">
+    <a class="button" href="/ledger/new">포인트 보내기</a>
+  </div>
+  <section class="showcase" aria-labelledby="history-heading">
+    <div class="section-heading">
+      <h2 id="history-heading">변경할 수 없는 기록</h2>
+    </div>
+    {% for transfer in transfers %}
+    <article class="listing-card">
+      <h3>{{ transfer.sender_username }} → {{ transfer.recipient_username }}</h3>
+      <p><strong>{{ "{:,}".format(transfer.amount) }} 포인트</strong></p>
+      {% if transfer.memo %}<p class="long-text">{{ transfer.memo }}</p>{% endif %}
+      <p class="listing-card__meta">
+        <time datetime="{{ transfer.created_at.isoformat() }}">{{ transfer.created_at }}</time>
+      </p>
+    </article>
+    {% else %}
+    <p class="status">아직 이체 내역이 없습니다.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

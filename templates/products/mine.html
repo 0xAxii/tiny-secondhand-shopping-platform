@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}내 상품 · 느린장터{% endblock %}
+{% block content %}
+<section class="showcase" aria-labelledby="mine-title">
+  <div class="section-heading">
+    <h1 id="mine-title">내 상품</h1>
+    <a class="button" href="/products/new">상품 등록</a>
+  </div>
+  <div class="primitive-grid">
+    {% for product in products %}
+    <article class="listing-card">
+      <a href="/products/{{ product.id }}">{{ product.name }}</a>
+      <div class="actions">
+        <a class="button button--secondary" href="/products/{{ product.id }}/edit">수정</a>
+        <form method="post" action="/products/{{ product.id }}/delete">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="button--danger" type="submit">삭제</button>
+        </form>
+      </div>
+    </article>
+    {% else %}
+    <p class="status">등록한 상품이 없습니다.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{% if product %}상품 수정{% else %}상품 등록{% endif %} · 느린장터{% endblock %}
+{% block content %}
+<section class="showcase" aria-labelledby="form-title">
+  <div class="section-heading">
+    <h1 id="form-title">{% if product %}상품 수정{% else %}상품 등록{% endif %}</h1>
+    <p class="muted">상품 정보와 실제 사진을 등록해 주세요.</p>
+  </div>
+  {% if error %}<p class="status status--error" role="alert">{{ error }}</p>{% endif %}
+  <form class="panel" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="name">상품명</label>
+      <input id="name" name="name" required maxlength="100" value="{{ product.name if product else '' }}">
+    </div>
+    <div class="field">
+      <label for="description">설명</label>
+      <textarea id="description" name="description" required maxlength="2000">{{ product.description if product else '' }}</textarea>
+    </div>
+    <div class="field">
+      <label for="point_price">가격 (포인트)</label>
+      <input id="point_price" name="point_price" type="number" required min="1" step="1" value="{{ product.point_price if product else '' }}">
+    </div>
+    <div class="field">
+      <label for="photo">사진{% if product %} (바꿀 때만 선택){% endif %}</label>
+      <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" {% if not product %}required{% endif %}>
+      <p class="helper">JPEG, PNG, WebP · 최대 5 MiB</p>
+    </div>
+    <button type="submit">저장</button>
+  </form>
+</section>
+{% endblock %}

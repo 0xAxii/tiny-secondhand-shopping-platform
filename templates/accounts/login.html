@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}로그인 · 느린장터{% endblock %}
+{% block content %}
+<section class="showcase" aria-labelledby="login-title">
+  <div class="intro">
+    <h1 id="login-title">로그인</h1>
+    <p>새 로그인은 이전 브라우저의 로그인을 안전하게 종료합니다.</p>
+  </div>
+  <form class="panel" method="post" action="/login" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if registered %}
+      <p class="status status--success" role="status">계정이 만들어졌습니다. 로그인해 주세요.</p>
+    {% endif %}
+    {% if error %}<p class="status status--error" id="login-error" role="alert">{{ error }}</p>{% endif %}
+    <div class="field">
+      <label for="username">아이디</label>
+      <input id="username" name="username" required maxlength="30"
+             autocomplete="username"
+             aria-invalid="{{ 'true' if error else 'false' }}"
+             {% if error %}aria-describedby="login-error"{% endif %}>
+    </div>
+    <div class="field">
+      <label for="password">비밀번호</label>
+      <input id="password" name="password" type="password" required
+             maxlength="128" autocomplete="current-password"
+             aria-invalid="{{ 'true' if error else 'false' }}"
+             {% if error %}aria-describedby="login-error"{% endif %}>
+    </div>
+    <div class="actions">
+      <button type="submit">로그인</button>
+      <a class="button button--secondary" href="/signup">회원가입</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

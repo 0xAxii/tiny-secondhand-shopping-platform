@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}포인트 보내기 · 느린장터{% endblock %}
+{% block content %}
+<div class="showcase">
+  <div class="intro">
+    <h1>포인트 보내기</h1>
+    <p>장터 안에서만 쓰는 시연용 포인트이며 현금 가치 없음.</p>
+  </div>
+  <form class="panel" method="post" action="/ledger" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <p class="status"><strong>현재 잔액</strong>{{ "{:,}".format(balance) }} 포인트</p>
+    {% if error %}<p class="status status--error" role="alert">{{ error }}</p>{% endif %}
+    <div class="field">
+      <label for="recipient_username">받는 사람 아이디</label>
+      <input id="recipient_username" name="recipient_username" required
+             minlength="3" maxlength="30" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="amount">보낼 포인트</label>
+      <input id="amount" name="amount" type="number" required min="1"
+             max="2147483647" step="1" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="memo">메모</label>
+      <input id="memo" name="memo" maxlength="200" autocomplete="off">
+      <span class="helper">선택 사항 · 최대 200자</span>
+    </div>
+    <div class="actions">
+      <button type="submit">포인트 보내기</button>
+      <a class="button button--secondary" href="/ledger">이체 내역</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

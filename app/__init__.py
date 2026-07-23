@@ -1,0 +1,1 @@
+"""Tiny secondhand marketplace application."""

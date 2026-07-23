@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}조치 사유 오류 · 느린장터{% endblock %}
+{% block content %}
+<section class="showcase" aria-labelledby="invalid-reason-heading">
+  <div class="section-heading">
+    <h1 id="invalid-reason-heading">조치 사유를 확인해 주세요</h1>
+    <p class="muted">요청한 조치는 적용되지 않았습니다.</p>
+  </div>
+  {% include "staff/nav.html" %}
+  <form class="panel" method="post" action="{{ action }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="invalid-reason">조치 사유</label>
+      <input id="invalid-reason" name="reason" minlength="3" maxlength="200" required aria-invalid="true" aria-describedby="reason-error">
+      <p class="field__error" id="reason-error">조치 사유를 3자 이상 입력해 주세요.</p>
+    </div>
+    <button type="submit">다시 시도</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}신고 · 느린장터{% endblock %}
+{% block content %}
+<section class="showcase" aria-labelledby="report-heading">
+  <div class="section-heading">
+    <h1 id="report-heading">신고하기</h1>
+    <p class="muted">대상: {{ target_label }}</p>
+  </div>
+  {% if error %}
+  <div class="status status--error" role="alert">
+    <strong>신고를 접수하지 못했습니다.</strong>
+    <p>{{ error }}</p>
+  </div>
+  {% elif result %}
+  <div class="status status--success" role="status">
+    <strong>신고를 접수했습니다.</strong>
+    <p>현재 누적 신고 수는 {{ result.count }}건입니다.</p>
+  </div>
+  {% endif %}
+  <form class="panel" method="post" action="{{ action }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="reason">신고 사유</label>
+      <textarea id="reason" name="reason" minlength="10" maxlength="500" required aria-describedby="reason-help"></textarea>
+      <p class="helper" id="reason-help">개인정보 없이 구체적으로 10자 이상 작성해 주세요.</p>
+    </div>
+    <div class="actions">
+      <button type="submit">신고 접수</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

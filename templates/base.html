@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}느린장터{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', path='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">느린장터</a>
+      <nav class="site-nav" aria-label="주요 탐색">
+        {% set path = request.url.path %}
+        {% set signed_in = request.session.get("user_id") is not none %}
+        <a href="/products/"{% if path == "/" or path == "/products/" or (path.startswith("/products/") and path != "/products/mine") %} aria-current="page"{% endif %}>상품</a>
+        {% if signed_in %}
+        <a href="/products/mine"{% if path == "/products/mine" %} aria-current="page"{% endif %}>내 상품</a>
+        <a href="/chat/global"{% if path.startswith("/chat") %} aria-current="page"{% endif %}>채팅</a>
+        <a href="/ledger/new"{% if path.startswith("/ledger") %} aria-current="page"{% endif %}>송금</a>
+        <a href="/mypage"{% if path.startswith("/mypage") %} aria-current="page"{% endif %}>내 정보</a>
+        {% if request.state.is_staff | default(false) %}
+        <a href="/staff/users"{% if path.startswith("/staff") %} aria-current="page"{% endif %}>스태프</a>
+        {% endif %}
+        <form class="nav-form" method="post" action="/logout">
+          <input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
+          <button class="nav-button" type="submit">로그아웃</button>
+        </form>
+        {% else %}
+        <a href="/login"{% if path == "/login" %} aria-current="page"{% endif %}>로그인</a>
+        <a href="/signup"{% if path == "/signup" %} aria-current="page"{% endif %}>회원가입</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="page" id="main-content" tabindex="-1">{% block content %}{% endblock %}</main>
+</body>
+</html>

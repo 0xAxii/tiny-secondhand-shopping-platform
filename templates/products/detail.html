@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} · 느린장터{% endblock %}
+{% block content %}
+<article class="showcase">
+  <div class="section-heading">
+    <h1>{{ product.name }}</h1>
+    <p class="muted">판매자 <a class="product-detail__seller" href="/users/{{ product.seller.username }}">{{ product.seller.username }}</a></p>
+  </div>
+  <div class="panel">
+    <img class="product-detail__image" src="/product-images/{{ product.id }}" alt="{{ product.name }} 사진"{% if photo_dimensions %} width="{{ photo_dimensions[0] }}" height="{{ photo_dimensions[1] }}"{% endif %}>
+    <p class="long-text">{{ product.description }}</p>
+    <p><strong>{{ product.point_price }} 포인트</strong></p>
+  </div>
+</article>
+{% endblock %}

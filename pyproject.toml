@@ -1,0 +1,102 @@
+[project]
+name = "tiny-secondhand-shopping-platform"
+version = "0.1.0"
+description = "A small, secure secondhand marketplace."
+requires-python = ">=3.13,<3.15"
+dependencies = [
+    "aiosqlite==0.22.1",
+    "alembic==1.18.5",
+    "anyio==4.14.2",
+    "asyncpg==0.31.0",
+    "fastapi==0.139.2",
+    "httpx2[brotli,http2,zstd]==2.7.0",
+    "itsdangerous==2.2.0",
+    "jinja2==3.1.6",
+    "pillow==12.3.0",
+    "pwdlib[argon2]==0.3.0",
+    "pydantic==2.13.4",
+    "pydantic-settings==2.14.2",
+    "python-multipart==0.0.32",
+    "sqlalchemy[asyncio]==2.0.51",
+    "starlette==1.3.1",
+    "uvicorn==0.51.0",
+]
+
+[dependency-groups]
+dev = [
+    "basedpyright==1.39.9",
+    "pytest==9.1.1",
+    "ruff==0.15.22",
+]
+
+[tool.basedpyright]
+typeCheckingMode = "all"
+pythonVersion = "3.13"
+pythonPlatform = "All"
+include = ["app", "tests"]
+exclude = [
+    "**/__pycache__",
+    "**/.venv",
+]
+reportUnnecessaryTypeIgnoreComment = "error"
+reportUnusedVariable = "error"
+reportMissingParameterType = "error"
+reportPrivateUsage = "error"
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = [
+    "-ra",
+    "--strict-config",
+    "--strict-markers",
+]
+filterwarnings = ["error"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+src = ["."]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812",
+    "CPY001",
+    "D203",
+    "D213",
+    "ISC001",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+    "ARG",
+    "D",
+    "PLR2004",
+    "S101",
+    "S105",
+    "S106",
+    "SLF001",
+]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Body",
+    "fastapi.Cookie",
+    "fastapi.Depends",
+    "fastapi.File",
+    "fastapi.Form",
+    "fastapi.Header",
+    "fastapi.Path",
+    "fastapi.Query",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+docstring-code-line-length = "dynamic"

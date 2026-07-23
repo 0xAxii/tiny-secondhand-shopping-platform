@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}상품 · 느린장터{% endblock %}
+{% block content %}
+<section class="showcase" aria-labelledby="catalog-title">
+  <div class="section-heading">
+    <h1 id="catalog-title">상품</h1>
+    <p class="muted">이름으로 동네 물건을 찾아보세요.</p>
+  </div>
+  <form class="panel" method="get" action="/products/" role="search">
+    <div class="field">
+      <label for="q">상품명 검색</label>
+      <input id="q" name="q" value="{{ q }}" maxlength="100">
+    </div>
+    <button type="submit">검색</button>
+  </form>
+  <div class="primitive-grid" aria-live="polite">
+    {% for product in products %}
+    <article class="listing-card">
+      <a class="product-link" href="/products/{{ product.id }}">{{ product.name }}</a>
+    </article>
+    {% else %}
+    <p class="status">찾은 상품이 없습니다.</p>
+    {% endfor %}
+  </div>
+  <nav class="actions" aria-label="상품 목록 페이지">
+    {% if page > 1 %}<a class="button button--secondary" href="/products/?q={{ q|urlencode }}&amp;page={{ page - 1 }}">이전</a>{% endif %}
+    {% if has_next %}<a class="button button--secondary" href="/products/?q={{ q|urlencode }}&amp;page={{ page + 1 }}">다음</a>{% endif %}
+  </nav>
+</section>
+{% endblock %}

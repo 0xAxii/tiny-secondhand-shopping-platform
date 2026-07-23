@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}내 정보 · 느린장터{% endblock %}
+{% block content %}
+<section class="showcase" aria-labelledby="mypage-title">
+  <div class="intro">
+    <h1 id="mypage-title">내 정보</h1>
+    <p><strong>{{ username }}</strong>님의 공개 소개를 관리합니다.</p>
+  </div>
+  <form class="panel" method="post" action="/mypage" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if saved %}<p class="status status--success" role="status">소개를 저장했습니다.</p>{% endif %}
+    {% if error %}<p class="status status--error" id="bio-error" role="alert">{{ error }}</p>{% endif %}
+    <div class="field">
+      <label for="bio">공개 소개</label>
+      <textarea id="bio" name="bio" maxlength="500"
+                aria-invalid="{{ 'true' if error else 'false' }}"
+                aria-describedby="bio-help{% if error %} bio-error{% endif %}">{{ bio }}</textarea>
+      <p class="helper" id="bio-help">공개 프로필에 표시됩니다. 최대 500자</p>
+    </div>
+    <div class="actions">
+      <button type="submit">소개 저장</button>
+      <a class="button button--secondary" href="/users/{{ username }}">공개 프로필</a>
+      <a class="button button--secondary" href="/mypage/password">비밀번호 변경</a>
+    </div>
+  </form>
+  <form method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="button--danger" type="submit">로그아웃</button>
+  </form>
+</section>
+{% endblock %}

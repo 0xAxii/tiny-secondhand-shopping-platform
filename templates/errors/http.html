@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}요청을 처리할 수 없음 · 느린장터{% endblock %}
+{% block content %}
+<section class="error-page" aria-labelledby="error-title">
+  <p class="tag">오류 {{ status_code }}</p>
+  <h1 id="error-title">요청을 처리할 수 없습니다</h1>
+  <p class="recovery-copy">주소와 권한을 확인한 뒤 안전한 화면에서 다시 시도해 주세요.</p>
+  <a class="button" href="/products/">상품 목록으로 돌아가기</a>
+</section>
+{% endblock %}

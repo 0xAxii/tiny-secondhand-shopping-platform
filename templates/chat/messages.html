@@ -1,0 +1,11 @@
+<ul class="chat-messages" aria-live="polite">
+  {% for message in messages %}
+    <li class="chat-message">
+      <strong>{{ message.sender }}</strong>
+      <time datetime="{{ message.created_at.isoformat() }}">{{ message.created_at.strftime('%Y-%m-%d %H:%M') }}</time>
+      <p class="long-text">{{ message.content }}</p>
+    </li>
+  {% else %}
+    <li class="muted">아직 메시지가 없습니다.</li>
+  {% endfor %}
+</ul>

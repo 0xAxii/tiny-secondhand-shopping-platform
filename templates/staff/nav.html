@@ -1,0 +1,9 @@
+<nav class="site-nav" aria-label="스태프 관리">
+  <a href="/staff/users"{% if active_section == "users" %} class="tag" aria-current="page"{% endif %}>사용자</a>
+  <a href="/staff/products"{% if active_section == "products" %} class="tag" aria-current="page"{% endif %}>상품</a>
+  <a href="/staff/messages"{% if active_section == "messages" %} class="tag" aria-current="page"{% endif %}>메시지</a>
+  <a href="/staff/reports"{% if active_section == "reports" %} class="tag" aria-current="page"{% endif %}>신고</a>
+  <a href="/staff/transfers"{% if active_section == "transfers" %} class="tag" aria-current="page"{% endif %}>송금</a>
+  <a href="/staff/login-throttles"{% if active_section == "login-throttles" %} class="tag" aria-current="page"{% endif %}>로그인 제한</a>
+  <a href="/staff/audits"{% if active_section == "audits" %} class="tag" aria-current="page"{% endif %}>감사 기록</a>
+</nav>
